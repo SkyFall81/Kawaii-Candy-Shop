@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kawaii Candy Shop 🍬</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Comic Neue', cursive;
+      background-color: #ffeef8;
+      color: #444;
+    }
+    header {
+      background: #ffb6c1;
+      padding: 15px;
+      text-align: center;
+      border-bottom: 4px solid #ff88aa;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header img {
+      height: 60px;
+      vertical-align: middle;
+    }
+    header h1 {
+      display: inline-block;
+      margin-left: 10px;
+      color: #fff;
+      font-size: 2rem;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      margin: 0 15px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(#ffeef8, #ffd9e8);
+    }
+    .hero img {
+      width: 120px;
+    }
+    .hero h2 {
+      font-size: 2rem;
+      margin: 15px 0;
+      color: #ff5ca2;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product {
+      background: #fff;
+      border: 2px solid #ffb6c1;
+      border-radius: 15px;
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s;
+    }
+    .product:hover {
+      transform: scale(1.05);
+    }
+    .product img {
+      width: 100%;
+      border-radius: 12px;
+    }
+    .price {
+      font-size: 1.2rem;
+      color: #ff5ca2;
+      margin: 10px 0;
+    }
+    button {
+      background: #ff88aa;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff5ca2;
+    }
+    #cart-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff88aa;
+      padding: 15px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    #cart-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #cart-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 400px;
+      width: 90%;
+    }
+    #cart-content h2 {
+      margin-top: 0;
+      text-align: center;
+      color: #ff5ca2;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #ffb6c1;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/en/0/05/Hello_Kitty_character_portrait.png" alt="Hello Kitty Logo">
+    <h1>Kawaii Candy Shop</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Shop</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="https://static.wikia.nocookie.net/sanrio/images/5/5b/Cinnamoroll.png" alt="Cinnamoroll">
+    <h2>Gluten-Free Candy Made Cute!</h2>
+    <p>Adorable treats that are safe, sweet, and Sanrio-approved!</p>
+  </section>
+
+  <section class="products">
+    <div class="product" data-id="1" data-title="Hello Kitty Strawberry Gummies" data-price="5.99">
+      <img src="https://images.unsplash.com/photo-1616699362353-6b41c4e5b2f3?auto=format&fit=crop&w=400&q=80" alt="Strawberry Gummies">
+      <h3>Hello Kitty Strawberry Gummies</h3>
+      <div class="price">$5.99</div>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product" data-id="2" data-title="Cinnamoroll Cotton Candy" data-price="4.99">
+      <img src="https://images.unsplash.com/photo-1616699362853-2f837b5f6b8f?auto=format&fit=crop&w=400&q=80" alt="Cotton Candy">
+      <h3>Cinnamoroll Cotton Candy</h3>
+      <div class="price">$4.99</div>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+    <div class="product" data-id="3" data-title="Keroppi Matcha Lollipops" data-price="6.99">
+      <img src="https://images.unsplash.com/photo-1590080876111-9e7a1f5a8af3?auto=format&fit=crop&w=400&q=80" alt="Matcha Lollipops">
+      <h3>Keroppi Matcha Lollipops</h3>
+      <div class="price">$6.99</div>
+      <button class="add-cart-btn">Add to Cart</button>
+    </div>
+  </section>
+
+  <button id="cart-btn">🛒</button>
+
+  <div id="cart-modal">
+    <div id="cart-content">
+      <h2>Your Cart</h2>
+      <div id="cart-items"></div>
+      <p id="cart-total"></p>
+      <button onclick="alert('Checkout not implemented yet!')">Checkout</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Kawaii Candy Shop | Gluten-Free & Cute!
+  </footer>
+
+  <script>
+    const cartBtn = document.getElementById('cart-btn');
+    const cartModal = document.getElementById('cart-modal');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    let cart = {};
+
+    cartBtn.addEventListener('click', () => {
+      renderCart();
+      cartModal.style.display = 'flex';
+    });
+
+    cartModal.addEventListener('click', e => {
+      if (e.target === cartModal) cartModal.style.display = 'none';
+    });
+
+    document.querySelectorAll('.add-cart-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const product = e.target.closest('.product');
+        const id = product.dataset.id;
+        const title = product.dataset.title;
+        const price = parseFloat(product.dataset.price);
+        if (!cart[id]) cart[id] = {title, price, quantity: 0};
+        cart[id].quantity++;
+        alert(`${title} added to cart!`);
+      });
+    });
+
+    function renderCart() {
+      cartItemsContainer.innerHTML = '';
+      let total = 0;
+      Object.values(cart).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `<span>${item.title} x${item.quantity}</span><span>$${(item.price * item.quantity).toFixed(2)}</span>`;
+        cartItemsContainer.appendChild(div);
+        total += item.price * item.quantity;
+      });
+      cartTotal.textContent = total > 0 ? `Total: $${total.toFixed(2)}` : 'Your cart is empty!';
+    }
+  </script>
+</body>
+</html>
